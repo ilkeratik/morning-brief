@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "edition": 2,
-  "generatedAt": "2026-12-12T21:51:44.241Z",
+  "generatedAt": "2026-12-12T21:57:22.080Z",
   "greeting": "Saturday Morning Edition",
   "leadId": "2026-12-12-tech-ai-1",
   "stories": [
@@ -107,20 +107,6 @@
       "id": "2026-12-12-markets-1",
       "topic": "markets",
       "topicLabel": "Business & Markets",
-      "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
-      "summary": "President Donald Trump is expected to sign a trade deal with Vietnam on Monday at the G20 summit in Florida.",
-      "takeaway": "Reported by CNBC · Business & Markets",
-      "source": "CNBC",
-      "url": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
-      "publishedAt": "2026-12-12T20:28:14.000Z",
-      "readSeconds": 15,
-      "featured": false,
-      "manual": false
-    },
-    {
-      "id": "2026-12-12-markets-2",
-      "topic": "markets",
-      "topicLabel": "Business & Markets",
       "title": "The Iran war is costing American families $2,340 each. The Fed’s rate hikes could make things worse.",
       "summary": "Americans have felt inflation at the gas pump, grocery store and just about everywhere else since the Iran war began.",
       "takeaway": "Reported by MarketWatch · Business & Markets",
@@ -132,7 +118,7 @@
       "manual": false
     },
     {
-      "id": "2026-12-12-markets-3",
+      "id": "2026-12-12-markets-2",
       "topic": "markets",
       "topicLabel": "Business & Markets",
       "title": "Over 65? You have 2 years left to convert to a Roth with this tax break.",
@@ -142,6 +128,20 @@
       "url": "https://www.marketwatch.com/story/over-65-you-have-2-years-left-to-convert-to-a-roth-with-this-tax-break-a7a2bf3a?mod=mw_rss_topstories",
       "publishedAt": "2026-12-12T19:16:00.000Z",
       "readSeconds": 15,
+      "featured": false,
+      "manual": false
+    },
+    {
+      "id": "2026-12-12-markets-3",
+      "topic": "markets",
+      "topicLabel": "Business & Markets",
+      "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+      "summary": "Ryanair said the data breach was on about 500,000 passengers while Jet2 said 75,000 customers had their \"limited personal data\" impacted",
+      "takeaway": "Reported by BBC Business · Business & Markets",
+      "source": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-12T11:14:55.000Z",
+      "readSeconds": 14,
       "featured": false,
       "manual": false
     },

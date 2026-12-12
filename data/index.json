@@ -1,6 +1,6 @@
 {
   "siteTitle": "The Morning Brief",
-  "updatedAt": "2026-12-12T21:51:58.020Z",
+  "updatedAt": "2026-12-12T21:57:22.110Z",
   "latestDate": "2026-12-12",
   "issues": [
     {
@@ -22,10 +22,9 @@
       "edition": 1,
       "leadTitle": "VMware now requires “entitlement-verified logins” to access support articles",
       "storyCount": 16,
-      "readMinutes": 4,
+      "readMinutes": 2,
       "topics": [
         "tech-ai",
-        "world",
         "markets",
         "science",
         "design"
