@@ -1,42 +1,54 @@
 # The Morning Brief
 
-An editorial daily news digest with a persistent daily archive and a **Fast Reels** swipe view, automatically updated every morning via GitHub Actions and hosted on GitHub Pages.
+An editorial daily news digest built with **React + TypeScript + Vite**, featuring a persistent daily archive and a **Fast Reels** swipe view. Deployed on Vercel (and GitHub Pages–ready).
 
 ## Live Site
 
-**https://ilkeratik.github.io/morning-brief/**
+**https://morning-brief-weld.vercel.app**
 
-## Features
+## Project Structure
 
-- **Editorial Paper Reader (`Brief`)**: Warm archival newsprint aesthetic with dark mode toggle, Lead Story spotlight, topic filters (**Tech & AI**, **World & Geopolitics**, **Business & Markets**, **Science & Space**, **Design & Culture**), inline search, and read/saved tracking in `localStorage`.
-- **Fast Reels Mode (`Reels`)**: Vertical snap-scroll swipe experience designed so you never waste time swiping through dozens of items:
-  - **Bottom Topic Jump Dock**: Jump straight to any topic in 1 tap.
-  - **Skip Topic (`N`)**: Skip remaining stories in the current topic immediately.
-  - **Speed Decks**: Switch between `All`, `Top 5` (one lead story per topic — 60s briefing), `Unread`, and `Saved`.
-  - **Clickable Progress Rail**: Tap any segment at the top to jump directly to that story.
-  - **Auto-Advance**: Optional `6s` or `10s` hands-free timer (press & hold to pause).
-- **Daily Archive**: Every day's edition is stored at `data/issues/YYYY-MM-DD.json` and indexed in `data/index.json`. Shareable deep links work via `?date=YYYY-MM-DD` and `?view=reels`.
+```
+├── index.html                  # Vite HTML entry
+├── src/
+│   ├── main.tsx                # React mount
+│   ├── App.tsx                 # Top-level composition & global shortcuts
+│   ├── types/
+│   │   └── brief.ts            # Story, Issue, ArchiveIndex types & TOPICS map
+│   ├── utils/
+│   │   └── format.ts           # Date & read-time helpers
+│   ├── hooks/
+│   │   ├── useMorningBrief.ts  # Archive loading, caching, read/saved state
+│   │   └── useTheme.ts         # Light/Dark editorial theme hook
+│   ├── components/
+│   │   ├── Header.tsx          # Archive button, Brief/Reels switcher, theme toggle
+│   │   ├── Masthead.tsx        # Newspaper dateline + Rapid Reels CTAs
+│   │   ├── FilterBar.tsx       # Topic pills + search input
+│   │   ├── LeadStory.tsx       # Featured lead spotlight
+│   │   ├── TopicSection.tsx    # Topic beat heading + story grid
+│   │   ├── StoryCard.tsx       # Individual editorial story card
+│   │   ├── ReelsView.tsx       # Fast swipe Reels mode + Topic Jump Dock
+│   │   └── ArchiveDrawer.tsx   # Slide-over back-issues drawer
+│   └── styles/
+│       └── index.css           # Editorial Paper & Reels design system
+├── public/data/
+│   ├── index.json              # Archive manifest (newest first)
+│   └── issues/YYYY-MM-DD.json  # Daily editions
+└── scripts/
+    ├── fetch-daily-brief.mjs   # Zero-dependency RSS/Atom daily fetcher
+    └── add-story.mjs           # CLI to manually add/feature stories
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev        # Start local Vite dev server
+npm run build      # Type-check and build production bundle to dist/
+npm run fetch:brief # Fetch today's RSS stories into public/data/
+```
 
 ## Keyboard Shortcuts
 
 - **Brief View**: `R` open Reels · `A` open Archive · `T` toggle Dark/Light theme · `/` focus Search
 - **Reels View**: `↓` / `J` / `Space` next · `↑` / `K` previous · `N` skip to next topic · `S` save story · `O` / `Enter` open original article · `Esc` return to Brief
-
-## Automation & Manual Curation
-
-### Automatic Daily Updates
-`.github/workflows/daily-brief.yml` runs every day at **06:00 UTC** (and can also be triggered manually via **Actions → Daily Morning Brief → Run workflow**). It executes `scripts/fetch-daily-brief.mjs`, saves `data/issues/YYYY-MM-DD.json`, updates `data/index.json`, commits to `main`, and deploys to GitHub Pages.
-
-### Manually Adding a Curated Story
-Stories added via `scripts/add-story.mjs` are marked `manual: true` so the automated fetcher preserves them:
-
-```bash
-node scripts/add-story.mjs \
-  --topic tech-ai \
-  --title "Your custom headline" \
-  --summary "Concise 2-3 sentence brief." \
-  --takeaway "Why it matters in one line." \
-  --source "Source Name" \
-  --url "https://example.com/article" \
-  --featured
-```

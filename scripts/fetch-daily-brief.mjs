@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
-const DATA_DIR = path.join(ROOT_DIR, "data");
+const DATA_DIR = path.join(ROOT_DIR, "public", "data");
 const ISSUES_DIR = path.join(DATA_DIR, "issues");
 const INDEX_PATH = path.join(DATA_DIR, "index.json");
 

@@ -21,8 +21,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
-const ISSUES_DIR = path.join(ROOT_DIR, "data", "issues");
-const INDEX_PATH = path.join(ROOT_DIR, "data", "index.json");
+const ISSUES_DIR = path.join(ROOT_DIR, "public", "data", "issues");
+const INDEX_PATH = path.join(ROOT_DIR, "public", "data", "index.json");
 
 const TOPIC_LABELS = {
   "tech-ai": "Tech & AI",
