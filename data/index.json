@@ -1,0 +1,35 @@
+{
+  "siteTitle": "The Morning Brief",
+  "updatedAt": "2026-12-12T21:51:58.020Z",
+  "latestDate": "2026-12-12",
+  "issues": [
+    {
+      "date": "2026-12-12",
+      "edition": 2,
+      "leadTitle": "Google may have paused its work with data labeling startup Mercor",
+      "storyCount": 16,
+      "readMinutes": 4,
+      "topics": [
+        "tech-ai",
+        "world",
+        "markets",
+        "science",
+        "design"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "edition": 1,
+      "leadTitle": "VMware now requires “entitlement-verified logins” to access support articles",
+      "storyCount": 16,
+      "readMinutes": 4,
+      "topics": [
+        "tech-ai",
+        "world",
+        "markets",
+        "science",
+        "design"
+      ]
+    }
+  ]
+}

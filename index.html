@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Morning Brief — Daily News Digest &amp; Fast Reels</title>
+  <meta name="description" content="Your daily editorial morning brief covering Tech & AI, World, Markets, Science, and Design — with a complete daily archive and a fast Reels swipe view." />
+  <meta name="theme-color" content="#F6F2E9" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23181614'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23F6F2E9' font-family='Georgia,serif' font-size='20' font-weight='700'>M</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Reading Progress Hairline -->
+  <div class="read-progress-track" aria-hidden="true">
+    <div id="read-progress-bar" class="read-progress-bar"></div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="archive-open-btn" class="btn-ghost" aria-label="Open archive" title="Browse past editions (A)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+            <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 12h4"></path>
+          </svg>
+          <span>Archive</span>
+          <span id="archive-count-badge" class="pill-count">0</span>
+        </button>
+      </div>
+
+      <!-- View Switcher -->
+      <nav class="view-switcher" role="tablist" aria-label="Reading mode">
+        <button type="button" role="tab" id="mode-brief-btn" class="view-tab is-active" aria-selected="true" data-mode="brief">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"></path>
+          </svg>
+          <span>Brief</span>
+        </button>
+        <button type="button" role="tab" id="mode-reels-btn" class="view-tab" aria-selected="false" data-mode="reels" title="Fast swipe mode (R)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="3" width="12" height="18" rx="2.5"></rect>
+            <path d="M10 9l5 3-5 3V9z"></path>
+          </svg>
+          <span>Reels</span>
+          <span class="kbd-hint">R</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="theme-toggle-btn" class="btn-icon" aria-label="Toggle dark mode" title="Toggle theme (T)">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editorial Brief View -->
+  <main id="brief-view" class="container brief-main">
+    <!-- Classic Newspaper Masthead -->
+    <section class="masthead" aria-label="Edition header">
+      <div class="masthead-rule-top"></div>
+      <div class="masthead-meta-row">
+        <span id="edition-number" class="mono-meta">EDITION #01</span>
+        <span id="edition-date-label" class="mono-meta">LOADING EDITION…</span>
+        <span id="edition-stats" class="mono-meta">0 STORIES</span>
+      </div>
+      <h1 class="masthead-title">The Morning Brief</h1>
+      <p id="edition-subtitle" class="masthead-subtitle">
+        Five beats, distilled for a calm five-minute read — or launch Reels to breeze through in sixty seconds.
+      </p>
+      <div class="masthead-actions">
+        <button type="button" id="launch-reels-hero-btn" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span>Start Rapid Reels</span>
+        </button>
+        <button type="button" id="launch-top5-reels-btn" class="btn-secondary">
+          <span>60s Top-5 Briefing</span>
+        </button>
+      </div>
+      <div class="masthead-rule-bottom"></div>
+    </section>
+
+    <!-- Topic Filter & Search Bar -->
+    <section class="controls-bar" aria-label="Filter stories">
+      <div id="topic-filter-list" class="topic-filters" role="group" aria-label="Filter by topic"></div>
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="story-search-input" class="search-input" placeholder="Search edition…" aria-label="Search stories in this edition" />
+      </div>
+    </section>
+
+    <!-- Loading / Error State -->
+    <div id="brief-status" class="status-banner hidden" role="status"></div>
+
+    <!-- Lead Story -->
+    <section id="lead-story-section" class="lead-section hidden" aria-label="Lead story"></section>
+
+    <!-- Topic Sections -->
+    <section id="stories-container" class="stories-container" aria-label="Daily stories"></section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-brand">The Morning Brief</p>
+          <p class="footer-note">Updated automatically every morning at 06:00 UTC via GitHub Actions. All links open the original publisher.</p>
+        </div>
+        <div class="footer-links">
+          <span class="mono-meta">Shortcuts: <kbd>R</kbd> Reels · <kbd>A</kbd> Archive · <kbd>T</kbd> Theme · <kbd>/</kbd> Search</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fast Reels Overlay View -->
+  <section id="reels-view" class="reels-overlay hidden" role="dialog" aria-modal="true" aria-label="Rapid Reels news view">
+    <!-- Top Progress Rail + Speed Controls -->
+    <div class="reels-chrome-top">
+      <div id="reels-progress-rail" class="reels-progress-rail" role="tablist" aria-label="Jump to story"></div>
+
+      <div class="reels-topbar">
+        <div class="reels-topbar-left">
+          <button type="button" id="reels-close-btn" class="reels-pill-btn" aria-label="Exit Reels view" title="Return to Brief (Esc)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>Brief</span>
+          </button>
+          <span id="reels-counter" class="reels-counter mono-meta">01 / 16</span>
+        </div>
+
+        <div class="reels-deck-modes" role="group" aria-label="Reels speed filter">
+          <button type="button" class="reels-mode-pill is-active" data-deck="all">All</button>
+          <button type="button" class="reels-mode-pill" data-deck="top5" title="1 lead story per topic">Top 5</button>
+          <button type="button" class="reels-mode-pill" data-deck="unread">Unread</button>
+          <button type="button" class="reels-mode-pill" data-deck="saved">Saved</button>
+        </div>
+
+        <div class="reels-topbar-right">
+          <button type="button" id="reels-auto-btn" class="reels-pill-btn" title="Auto-advance timer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="reels-auto-label">Auto: Off</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Snap Vertical Feed -->
+    <div id="reels-track" class="reels-track" tabindex="0" aria-live="polite"></div>
+
+    <!-- Right-side Desktop Quick Navigation -->
+    <div class="reels-side-nav" aria-label="Reel navigation">
+      <button type="button" id="reels-prev-btn" class="reels-nav-circle" aria-label="Previous story" title="Previous (↑ / K)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </button>
+      <button type="button" id="reels-next-btn" class="reels-nav-circle" aria-label="Next story" title="Next (↓ / J / Space)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </button>
+      <button type="button" id="reels-skip-topic-btn" class="reels-nav-circle" aria-label="Skip to next topic" title="Skip to next topic (N)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"></polygon>
+          <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Topic Jump Dock (zero-swipe topic jumping!) -->
+    <div class="reels-chrome-bottom">
+      <div id="reels-topic-dock" class="reels-topic-dock" role="navigation" aria-label="Jump to topic"></div>
+      <div class="reels-shortcuts-hint mono-meta">
+        <span>Swipe or <kbd>↑</kbd><kbd>↓</kbd> · <kbd>N</kbd> Next Topic · <kbd>S</kbd> Save · <kbd>O</kbd> Open · <kbd>Esc</kbd> Exit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive Slide-Over Drawer -->
+  <div id="archive-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="archive-drawer" class="archive-drawer hidden" role="dialog" aria-modal="true" aria-label="Morning Brief Archive">
+    <div class="drawer-header">
+      <div>
+        <span class="mono-meta">BACK ISSUES</span>
+        <h2 class="drawer-title">Daily Archive</h2>
+      </div>
+      <button type="button" id="archive-close-btn" class="btn-icon" aria-label="Close archive">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-search-wrap">
+      <input type="search" id="archive-search-input" class="search-input" placeholder="Filter editions by date or headline…" aria-label="Filter archive editions" />
+    </div>
+    <div id="archive-list" class="archive-list"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
