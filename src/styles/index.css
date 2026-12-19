@@ -1760,6 +1760,10 @@ kbd {
     justify-content: center;
   }
 
+  .hero-greeting-sep {
+    display: none;
+  }
+
   .hero-launchers {
     max-width: 420px;
   }

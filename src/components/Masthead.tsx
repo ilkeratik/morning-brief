@@ -35,12 +35,13 @@ export function Masthead({
   }, [issue, readIds]);
   const readPct = storyCount > 0 ? Math.round((readCount / storyCount) * 100) : 0;
 
-  // Pick 3 distinct-topic stories for the interactive fanned Reel preview deck
+  // Pick 3 distinct-topic stories (excluding the lead so we don't duplicate it right above The Lead)
   const previewStories = useMemo<Story[]>(() => {
     if (!issue || issue.stories.length === 0) return [];
     const picked: Story[] = [];
     const seenTopics = new Set<string>();
-    for (const s of issue.stories) {
+    const candidates = issue.stories.filter((s) => s.id !== issue.leadId);
+    for (const s of candidates.length >= 3 ? candidates : issue.stories) {
       if (!seenTopics.has(s.topic)) {
         seenTopics.add(s.topic);
         picked.push(s);
@@ -140,7 +141,7 @@ export function Masthead({
               </div>
               <div className="launcher-body">
                 <span className="launcher-title">60s Top 5</span>
-                <span className="launcher-meta">1 lead story per beat</span>
+                <span className="launcher-meta">5 lead stories</span>
               </div>
             </button>
           </div>
