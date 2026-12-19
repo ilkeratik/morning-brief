@@ -195,8 +195,10 @@ export function App() {
       <main className="container brief-main">
         <Masthead
           issue={issue}
+          readIds={readIds}
           onStartReels={() => openReels({ deckMode: "all" })}
           onStartTop5={() => openReels({ deckMode: "top5" })}
+          onOpenStoryInReels={(storyId) => openReels({ deckMode: "all", startStoryId: storyId })}
         />
 
         {issue && (
