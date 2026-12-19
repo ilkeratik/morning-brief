@@ -109,10 +109,11 @@ function summarizeText(rawText, fallbackTitle) {
     .replace(/Comments URL:\s*https?:\/\/\S+/gi, "")
     .replace(/Points:\s*\d+/gi, "")
     .replace(/#\s*Comments:\s*\d+/gi, "")
+    .replace(/Today[’']s APOD[\s\S]*$/i, "")
     .replace(/\s+/g, " ")
     .trim();
 
-  if (!clean || clean.length < 35) {
+  if (!clean || clean.length < 35 || /Submissions\s+Index\s+Search\s+Calendar/i.test(clean)) {
     return `Developing story covered by the morning desk: ${fallbackTitle}. Open the original report for full details and context.`;
   }
 

@@ -56,7 +56,7 @@ export function ArchiveDrawer({
           </div>
           <button
             type="button"
-            className="btn-icon"
+            className="btn-icon drawer-close-btn"
             onClick={onClose}
             aria-label="Close archive"
           >

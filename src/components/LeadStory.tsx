@@ -39,7 +39,9 @@ export function LeadStory({
         </div>
 
         <div className="lead-aside">
-          <p className="lead-takeaway">{story.takeaway || `Reported by ${story.source}`}</p>
+          {story.takeaway && !/^(Reported|Covered) by /i.test(story.takeaway) && (
+            <p className="lead-takeaway">{story.takeaway}</p>
+          )}
           <div className="lead-meta mono-meta">
             <span>{story.source}</span>
             <span>·</span>

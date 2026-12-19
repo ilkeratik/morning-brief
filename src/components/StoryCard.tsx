@@ -1,4 +1,4 @@
-import type { Story } from "../types/brief";
+import { TOPICS, type Story } from "../types/brief";
 
 interface StoryCardProps {
   story: Story;
@@ -17,12 +17,19 @@ export function StoryCard({
   onToggleSave,
   onOpenInReels
 }: StoryCardProps) {
+  const topicColor = TOPICS[story.topic].color;
+
   return (
     <article className={`story-card ${isRead ? "is-read" : ""}`}>
       <div>
         <div className="story-card-top">
           <span className="story-source">
-            <span className="story-read-dot" aria-hidden="true" />
+            <span
+              className={`story-read-dot ${isRead ? "is-read" : ""}`}
+              style={isRead ? { borderColor: topicColor } : { background: topicColor }}
+              title={isRead ? "Read" : "Unread"}
+              aria-hidden="true"
+            />
             {story.source}
           </span>
           <span className="mono-meta">{story.readSeconds || 20}s</span>
@@ -62,9 +69,10 @@ export function StoryCard({
           </button>
           <button
             type="button"
-            className={`action-chip ${isSaved ? "is-saved" : ""}`}
+            className={`action-chip action-chip--icon ${isSaved ? "is-saved" : ""}`}
             onClick={() => onToggleSave(story.id)}
             aria-label={isSaved ? "Remove bookmark" : "Bookmark story"}
+            title={isSaved ? "Saved" : "Save story"}
           >
             {isSaved ? "★" : "☆"}
           </button>

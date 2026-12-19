@@ -372,9 +372,9 @@ export function ReelsView({
 
                     <h2 className="reel-title">{story.title}</h2>
                     <p className="reel-summary">{story.summary}</p>
-                    <p className="reel-takeaway">
-                      {story.takeaway || `Covered by ${story.source}`}
-                    </p>
+                    {story.takeaway && !/^(Reported|Covered) by /i.test(story.takeaway) && (
+                      <p className="reel-takeaway">{story.takeaway}</p>
+                    )}
 
                     <div className="reel-actions">
                       <a
@@ -460,6 +460,7 @@ export function ReelsView({
           type="button"
           className="reels-nav-circle"
           onClick={() => jumpTo(currentIndex - 1, true)}
+          disabled={currentIndex === 0}
           aria-label="Previous story"
           title="Previous (↑ / K)"
         >
@@ -471,6 +472,7 @@ export function ReelsView({
           type="button"
           className="reels-nav-circle"
           onClick={() => jumpTo(currentIndex + 1, true)}
+          disabled={currentIndex >= deck.length}
           aria-label="Next story"
           title="Next (↓ / J / Space)"
         >
@@ -482,6 +484,7 @@ export function ReelsView({
           type="button"
           className="reels-nav-circle"
           onClick={skipToNextTopic}
+          disabled={currentIndex >= deck.length}
           aria-label="Skip to next topic"
           title="Skip to next topic (N)"
         >
