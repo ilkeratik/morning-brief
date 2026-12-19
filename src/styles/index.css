@@ -78,6 +78,7 @@
 
 html {
   font-size: 16px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -89,6 +90,7 @@ body {
   color: var(--ink-primary);
   line-height: 1.55;
   min-height: 100dvh;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -1364,6 +1366,18 @@ kbd {
     min-width: auto;
   }
 
+  .header-inner {
+    gap: 6px;
+  }
+
+  .btn-ghost {
+    padding: 0 8px;
+  }
+
+  .view-tab {
+    padding: 0 10px;
+  }
+
   .site-header {
     height: 64px;
   }
@@ -1452,7 +1466,7 @@ kbd {
   .reels-mode-pill {
     flex: 1;
     text-align: center;
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .reels-topic-dock {
