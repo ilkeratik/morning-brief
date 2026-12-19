@@ -29,8 +29,13 @@ function walk(dir, base = dir) {
   return results;
 }
 
+const apiFiles = fs.existsSync("api")
+  ? walk("api").map((entry) => ({ ...entry, file: `api/${entry.file}` }))
+  : [];
+
 const files = [
   ...walk("dist"),
+  ...apiFiles,
   {
     file: "vercel.json",
     data: fs.readFileSync("vercel.json", "utf8"),

@@ -85,9 +85,43 @@ export function useMorningBrief() {
 
     async function bootstrap() {
       try {
-        const res = await fetch(`./data/index.json?v=${Date.now()}`);
-        if (!res.ok) throw new Error(`Could not load archive index (${res.status})`);
-        const idx = (await res.json()) as ArchiveIndex;
+        const [indexRes, liveRes] = await Promise.all([
+          fetch(`./data/index.json?v=${Date.now()}`),
+          fetch(`./api/brief`).catch(() => null)
+        ]);
+        if (!indexRes.ok) throw new Error(`Could not load archive index (${indexRes.status})`);
+        const idx = (await indexRes.json()) as ArchiveIndex;
+
+        // If Vercel's live /api/brief endpoint returns a newer date than the static archive,
+        // prepend it seamlessly so every morning is always fresh automatically.
+        if (liveRes && liveRes.ok) {
+          try {
+            const liveIssue = (await liveRes.json()) as Issue;
+            if (liveIssue?.date && Array.isArray(liveIssue.stories) && liveIssue.stories.length > 0) {
+              const exists = idx.issues.some((i) => i.date === liveIssue.date);
+              if (!exists) {
+                const nextEdition = idx.issues.length + 1;
+                liveIssue.edition = nextEdition;
+                const lead =
+                  liveIssue.stories.find((s) => s.id === liveIssue.leadId) || liveIssue.stories[0];
+                const totalSec = liveIssue.stories.reduce((a, s) => a + (s.readSeconds || 20), 0);
+                idx.issues.unshift({
+                  date: liveIssue.date,
+                  edition: nextEdition,
+                  leadTitle: lead?.title || "Daily Morning Brief",
+                  storyCount: liveIssue.stories.length,
+                  readMinutes: Math.max(1, Math.round(totalSec / 60)),
+                  topics: [...new Set(liveIssue.stories.map((s) => s.topic))]
+                });
+                idx.latestDate = liveIssue.date;
+                issueCache.current.set(liveIssue.date, liveIssue);
+              }
+            }
+          } catch {
+            // Fall back cleanly to static archive if /api/brief returns non-JSON
+          }
+        }
+
         if (cancelled) return;
         setIndex(idx);
 
