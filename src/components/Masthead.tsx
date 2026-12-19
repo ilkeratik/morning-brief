@@ -91,8 +91,6 @@ export function Masthead({
         <div className="hero-copy">
           <p className="hero-greeting">
             <span className="hero-greeting-label">{getTimeGreeting()}</span>
-            <span className="hero-greeting-sep" aria-hidden="true">—</span>
-            <span className="hero-greeting-note">your daily briefing is fresh off the press.</span>
           </p>
 
           <h1 className="masthead-title">
@@ -101,7 +99,7 @@ export function Masthead({
           </h1>
 
           <p className="masthead-subtitle">
-            Every morning’s signal across five beats, distilled so you can read calmly or swipe through the highlights before your coffee cools.
+            Today’s top stories. Read fast. Move on.
           </p>
 
           <div className="hero-launchers">
@@ -121,8 +119,8 @@ export function Masthead({
                 <span className="launcher-arrow" aria-hidden="true">→</span>
               </div>
               <div className="launcher-body">
-                <span className="launcher-title">Rapid Reels</span>
-                <span className="launcher-meta">{storyCount} swipeable cards</span>
+                <span className="launcher-title">Start Reels</span>
+                <span className="launcher-meta">{storyCount} stories · swipe</span>
               </div>
             </button>
 
@@ -141,7 +139,7 @@ export function Masthead({
               </div>
               <div className="launcher-body">
                 <span className="launcher-title">60s Top 5</span>
-                <span className="launcher-meta">5 lead stories</span>
+                <span className="launcher-meta">Fastest catch-up</span>
               </div>
             </button>
           </div>

@@ -422,14 +422,13 @@ export function ReelsView({
             <div className="reel-slide" data-slide-index={deck.length}>
               <article className="reel-card reel-end-card">
                 <span className="mono-meta">ALL CAUGHT UP</span>
-                <h2 className="reel-end-title">You finished today's brief.</h2>
+                <h2 className="reel-end-title">You’re done for today.</h2>
                 <p className="reel-summary">
-                  {deck.length} stories reviewed from {formatShortDate(issue.date)}. Saved
-                  stories stay bookmarked in your browser.
+                  {deck.length} stories read from {formatShortDate(issue.date)}. See you tomorrow.
                 </p>
                 <div className="reel-end-actions">
                   <button type="button" className="reel-primary-link" onClick={onClose}>
-                    Back to Editorial Brief
+                    Back to Brief
                   </button>
                   {previousIssue && (
                     <button
@@ -437,7 +436,7 @@ export function ReelsView({
                       className="reel-icon-btn"
                       onClick={() => onSelectPreviousEdition(previousIssue.date)}
                     >
-                      Read {formatShortDate(previousIssue.date)} →
+                      {formatShortDate(previousIssue.date)} Edition →
                     </button>
                   )}
                   <button

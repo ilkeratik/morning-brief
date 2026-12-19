@@ -264,15 +264,10 @@ export function App() {
           <div className="footer-inner">
             <div>
               <p className="footer-brand">The Morning Brief</p>
-              <p className="footer-note">
-                Built with React + TypeScript. Updated automatically every morning at 06:00 UTC.
-              </p>
+              <p className="footer-note">By Ilker Atik</p>
             </div>
-            <div className="footer-links">
-              <span className="mono-meta">
-                Shortcuts: <kbd>R</kbd> Reels · <kbd>A</kbd> Archive · <kbd>T</kbd> Theme ·{" "}
-                <kbd>/</kbd> Search
-              </span>
+            <div className="footer-meta">
+              <span className="mono-meta">© {new Date().getFullYear()} Ilker Atik. All rights reserved.</span>
             </div>
           </div>
         </footer>
