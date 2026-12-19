@@ -1,14 +1,14 @@
 {
   "siteTitle": "The Morning Brief",
-  "updatedAt": "2026-12-19T00:57:52.308Z",
+  "updatedAt": "2026-12-19T01:02:55.539Z",
   "latestDate": "2026-12-19",
   "issues": [
     {
       "date": "2026-12-19",
       "edition": 3,
       "leadTitle": "Linux app support fixes one of the Googlebooks’ biggest problems",
-      "storyCount": 16,
-      "readMinutes": 4,
+      "storyCount": 22,
+      "readMinutes": 6,
       "topics": [
         "tech-ai",
         "world",

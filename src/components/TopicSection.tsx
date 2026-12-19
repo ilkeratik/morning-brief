@@ -43,7 +43,7 @@ export function TopicSection({
         </button>
       </div>
 
-      <div className={`story-grid ${stories.length === 3 ? "story-grid--three" : ""}`}>
+      <div className={`story-grid ${stories.length >= 3 && stories.length % 3 === 0 ? "story-grid--three" : ""}`}>
         {stories.map((story) => (
           <StoryCard
             key={story.id}

@@ -9,12 +9,16 @@ const TOPICS = [
   {
     id: "tech-ai",
     label: "Tech & AI",
-    maxStories: 4,
+    maxStories: 10,
     feeds: [
       { name: "The Verge", url: "https://www.theverge.com/rss/index.xml" },
       { name: "TechCrunch", url: "https://techcrunch.com/feed/" },
       { name: "Ars Technica", url: "https://feeds.arstechnica.com/arstechnica/technology-lab" },
-      { name: "MIT Tech Review", url: "https://www.technologyreview.com/feed/" }
+      { name: "MIT Tech Review", url: "https://www.technologyreview.com/feed/" },
+      { name: "OpenAI", url: "https://openai.com/news/rss.xml" },
+      { name: "Wired AI", url: "https://www.wired.com/feed/tag/ai/latest/rss" },
+      { name: "VentureBeat AI", url: "https://venturebeat.com/category/ai/feed/" },
+      { name: "Hugging Face", url: "https://huggingface.co/blog/feed.xml" }
     ]
   },
   {
