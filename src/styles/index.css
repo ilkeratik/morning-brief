@@ -4,32 +4,34 @@
    ========================================================================== */
 
 :root {
-  --bg-paper: #f6f2e9;
-  --bg-surface: #fcfaf5;
-  --bg-subtle: #ebe5d8;
+  --bg-paper: #fbf9f5;
+  --bg-surface: #f4f0e8;
+  --bg-subtle: #ece6da;
 
-  --ink-primary: #181614;
-  --ink-secondary: #4e4942;
-  --ink-muted: #635d55;
+  --ink-primary: #171614;
+  --ink-secondary: #4e4941;
+  --ink-muted: #5e5850;
 
-  --rule: #dcd4c6;
-  --rule-strong: #181614;
+  --rule: #e3dcd0;
+  --rule-strong: #171614;
 
-  --accent: #b5382a;
-  --accent-soft: rgba(181, 56, 42, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.12);
+  --accent-2: #d97706;
+  --accent-2-soft: rgba(217, 119, 6, 0.11);
 
-  --topic-tech: #b5382a;
-  --topic-world: #224b78;
-  --topic-markets: #265f46;
-  --topic-science: #96601e;
-  --topic-design: #7b3c53;
+  --topic-tech: #0f766e;
+  --topic-world: #2563eb;
+  --topic-markets: #b45309;
+  --topic-science: #0d9488;
+  --topic-design: #7c3aed;
 
-  --reels-bg: #131210;
-  --reels-card: #1d1b18;
-  --reels-card-border: rgba(246, 242, 233, 0.11);
-  --reels-ink: #f4efe6;
-  --reels-ink-soft: #bcb4a8;
-  --reels-ink-muted: #a1998e;
+  --reels-bg: #121210;
+  --reels-card: #1a1917;
+  --reels-card-border: rgba(242, 237, 229, 0.11);
+  --reels-ink: #f2ede5;
+  --reels-ink-soft: #b7b0a5;
+  --reels-ink-muted: #9e968b;
 
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -39,33 +41,35 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(24, 22, 20, 0.05), 0 8px 24px rgba(24, 22, 20, 0.04);
-  --shadow-drawer: 12px 0 40px rgba(24, 22, 20, 0.18);
+  --shadow-card: 0 1px 2px rgba(23, 22, 20, 0.05), 0 8px 24px rgba(23, 22, 20, 0.04);
+  --shadow-drawer: 12px 0 40px rgba(23, 22, 20, 0.18);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 58px;
 }
 
 [data-theme="dark"] {
-  --bg-paper: #141311;
-  --bg-surface: #1c1a17;
-  --bg-subtle: #26231e;
+  --bg-paper: #121210;
+  --bg-surface: #1a1917;
+  --bg-subtle: #23211e;
 
-  --ink-primary: #f2ede4;
-  --ink-secondary: #b7afa4;
-  --ink-muted: #9d958a;
+  --ink-primary: #f2ede5;
+  --ink-secondary: #b7b0a5;
+  --ink-muted: #9e968b;
 
-  --rule: #2e2a24;
-  --rule-strong: #e6dfd3;
+  --rule: #2b2823;
+  --rule-strong: #e3dcd0;
 
-  --accent: #e05d4d;
-  --accent-soft: rgba(224, 93, 77, 0.15);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.15);
+  --accent-2: #f59e0b;
+  --accent-2-soft: rgba(245, 158, 11, 0.14);
 
-  --topic-tech: #e05d4d;
-  --topic-world: #6ea3dc;
-  --topic-markets: #5fb88e;
-  --topic-science: #dba054;
-  --topic-design: #d482a0;
+  --topic-tech: #2dd4bf;
+  --topic-world: #60a5fa;
+  --topic-markets: #f59e0b;
+  --topic-science: #34d399;
+  --topic-design: #a78bfa;
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
 }
@@ -490,7 +494,7 @@ kbd {
 }
 
 .launcher-card--primary:hover {
-  box-shadow: 0 14px 32px rgba(181, 56, 42, 0.24);
+  box-shadow: 0 14px 32px rgba(15, 118, 110, 0.26);
   border-color: var(--accent);
 }
 
@@ -1241,7 +1245,7 @@ kbd {
   position: absolute;
   inset: 0;
   width: 0%;
-  background: #e05d4d;
+  background: #2dd4bf;
   border-radius: 99px;
 }
 
@@ -1302,9 +1306,9 @@ kbd {
 }
 
 .reels-pill-btn.is-active {
-  background: rgba(224, 93, 77, 0.22);
-  border-color: rgba(224, 93, 77, 0.55);
-  color: #ffd5cf;
+  background: rgba(45, 212, 191, 0.18);
+  border-color: rgba(45, 212, 191, 0.5);
+  color: #99f6e4;
 }
 
 .reels-deck-modes {
@@ -1418,7 +1422,7 @@ kbd {
   font-size: 0.98rem;
   color: var(--reels-ink-muted);
   padding-left: 14px;
-  border-left: 2px solid rgba(224, 93, 77, 0.65);
+  border-left: 2px solid rgba(45, 212, 191, 0.65);
   margin: 2px 0 4px;
 }
 
@@ -1446,7 +1450,7 @@ kbd {
 }
 
 .reel-primary-link:hover {
-  background: #e05d4d;
+  background: #0f766e;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -1476,8 +1480,8 @@ kbd {
 }
 
 .reel-icon-btn.is-saved {
-  background: rgba(224, 93, 77, 0.2);
-  color: #ff9f93;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
 }
 
 .reel-end-card {
